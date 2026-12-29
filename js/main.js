@@ -19,6 +19,7 @@
   let currentFilter = "all";
   let activeProjectId = null;
   let lastFocusedElement = null;
+  let copyTimer = null;
 
   const htmlEl = document.documentElement;
   const headerEl = document.getElementById("site-header");
@@ -123,6 +124,14 @@
     return span;
   }
 
+  function createSvgNode(svgMarkup) {
+    const doc = new DOMParser().parseFromString(svgMarkup, "image/svg+xml");
+    const svg = doc.documentElement;
+    return svg && svg.nodeName.toLowerCase() === "svg"
+      ? document.importNode(svg, true)
+      : document.createElement("span");
+  }
+
   function renderProjects() {
     const filtered = window.PROJECTS.filter(
       (p) => currentFilter === "all" || p.category === currentFilter
@@ -137,6 +146,8 @@
       const card = document.createElement("article");
       card.className = "project-card";
       card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-haspopup", "dialog");
       card.dataset.id = project.id;
 
       const thumb = document.createElement("div");
@@ -145,7 +156,7 @@
 
       const badge = document.createElement("div");
       badge.className = "project-thumb-badge";
-      badge.innerHTML = project.icon;
+      badge.appendChild(createSvgNode(project.icon));
 
       const thumbLabel = document.createElement("span");
       thumbLabel.className = "project-thumb-label";
@@ -228,7 +239,7 @@
     modalVisual.textContent = "";
     const visualBadge = document.createElement("div");
     visualBadge.className = "project-thumb-badge";
-    visualBadge.innerHTML = project.icon;
+    visualBadge.appendChild(createSvgNode(project.icon));
     const visualLabel = document.createElement("span");
     visualLabel.className = "project-thumb-label";
     visualLabel.textContent = copy.categoryLabel;
@@ -310,10 +321,10 @@
     });
   });
 
+  const sections = document.querySelectorAll("main section[id]");
   window.addEventListener("scroll", () => {
     headerEl.classList.toggle("scrolled", window.scrollY > 30);
 
-    const sections = document.querySelectorAll("main section[id]");
     let currentSection = "home";
     sections.forEach((sec) => {
       if (window.scrollY >= sec.offsetTop - 160) {
@@ -323,7 +334,7 @@
     navItems.forEach((link) => {
       link.classList.toggle("active", link.getAttribute("href") === `#${currentSection}`);
     });
-  });
+  }, { passive: true });
 
   /* ---------- Scroll Reveal ---------- */
   const revealObserver = new IntersectionObserver(
@@ -346,7 +357,8 @@
       try {
         await navigator.clipboard.writeText(email);
         copyEmailBtn.textContent = t("contact.copied");
-        setTimeout(() => {
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
           copyEmailBtn.textContent = t("contact.copy");
         }, 2000);
       } catch {
