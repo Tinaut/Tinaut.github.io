@@ -56,16 +56,33 @@
   const savedTheme = getStorage("portfolio_theme");
   const initialTheme = savedTheme || "light";
   htmlEl.setAttribute("data-theme", initialTheme);
+  themeToggleBtn.setAttribute("aria-pressed", String(initialTheme === "dark"));
 
   themeToggleBtn.addEventListener("click", () => {
     const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
     htmlEl.setAttribute("data-theme", next);
+    themeToggleBtn.setAttribute("aria-pressed", String(next === "dark"));
     setStorage("portfolio_theme", next);
   });
 
   /* ---------- Language (ES / EN) ---------- */
   function t(key) {
     return (window.I18N[currentLang] && window.I18N[currentLang][key]) || key;
+  }
+
+  function renderBoldText(el, rawText) {
+    el.textContent = "";
+    const parts = rawText.split(/(<strong>.*?<\/strong>)/g);
+    parts.forEach((part) => {
+      const match = part.match(/^<strong>(.*)<\/strong>$/);
+      if (match) {
+        const strong = document.createElement("strong");
+        strong.textContent = match[1];
+        el.appendChild(strong);
+      } else if (part) {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
   }
 
   function applyLanguage(lang) {
@@ -82,7 +99,7 @@
       const key = el.dataset.i18n;
       const val = t(key);
       if (key === "about.p1") {
-        el.innerHTML = val;
+        renderBoldText(el, val);
       } else {
         el.textContent = val;
       }
