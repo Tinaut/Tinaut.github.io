@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JS syntax
+        run: |
+          node --check js/config.js
+          node --check js/i18n.js
+          node --check js/projects.js
+          node --check js/main.js
+      - name: Check ES/EN i18n parity
+        run: |
+          node -e '
+            const fs = require("fs");
+            const window = {};
+            eval(fs.readFileSync("js/i18n.js", "utf8"));
+            const es = Object.keys(window.I18N.es).sort();
+            const en = Object.keys(window.I18N.en).sort();
+            if (JSON.stringify(es) !== JSON.stringify(en)) {
+              console.error("i18n key mismatch!");
+              process.exit(1);
+            }
+            console.log("i18n keys match:", es.length);
+          '
