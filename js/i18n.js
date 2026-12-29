@@ -1,5 +1,14 @@
 window.I18N = {
   es: {
+    "meta.title": "Jorge Tinaut — Desarrollador Multiplataforma y Web",
+    "aria.home": "Inicio",
+    "aria.nav": "Navegación principal",
+    "aria.lang": "Idioma",
+    "aria.theme": "Cambiar tema",
+    "aria.menu": "Abrir menú",
+    "aria.scroll": "Desplazar hacia abajo",
+    "aria.filter": "Filtrar proyectos",
+    "aria.close": "Cerrar",
     "nav.home": "Inicio",
     "nav.about": "Sobre mí",
     "nav.projects": "Proyectos",
@@ -56,6 +65,15 @@ window.I18N = {
     "modal.viewRepo": "Ver repositorio en GitHub"
   },
   en: {
+    "meta.title": "Jorge Tinaut — Multiplatform & Web Developer",
+    "aria.home": "Home",
+    "aria.nav": "Main navigation",
+    "aria.lang": "Language",
+    "aria.theme": "Toggle theme",
+    "aria.menu": "Open menu",
+    "aria.scroll": "Scroll down",
+    "aria.filter": "Filter projects",
+    "aria.close": "Close",
     "nav.home": "Home",
     "nav.about": "About",
     "nav.projects": "Projects",
