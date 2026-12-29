@@ -1,6 +1,24 @@
 (() => {
-  let currentLang = localStorage.getItem("portfolio_lang") || "es";
+  const getStorage = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  };
+
+  const setStorage = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignorar si el navegador bloquea el almacenamiento
+    }
+  };
+
+  let currentLang = getStorage("portfolio_lang") || "es";
   let currentFilter = "all";
+  let activeProjectId = null;
+  let lastFocusedElement = null;
 
   const htmlEl = document.documentElement;
   const headerEl = document.getElementById("site-header");
@@ -15,6 +33,7 @@
 
   // Modal elements
   const modal = document.getElementById("project-modal");
+  const modalCard = modal.querySelector(".modal-card");
   const modalClose = document.getElementById("modal-close");
   const modalVisual = document.getElementById("modal-visual");
   const modalCategory = document.getElementById("modal-category");
@@ -33,14 +52,14 @@
   yearEl.textContent = new Date().getFullYear();
 
   /* ---------- Theme ---------- */
-  const savedTheme = localStorage.getItem("portfolio_theme");
+  const savedTheme = getStorage("portfolio_theme");
   const initialTheme = savedTheme || "light";
   htmlEl.setAttribute("data-theme", initialTheme);
 
   themeToggleBtn.addEventListener("click", () => {
     const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
     htmlEl.setAttribute("data-theme", next);
-    localStorage.setItem("portfolio_theme", next);
+    setStorage("portfolio_theme", next);
   });
 
   /* ---------- Language (ES / EN) ---------- */
@@ -50,8 +69,9 @@
 
   function applyLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem("portfolio_lang", lang);
+    setStorage("portfolio_lang", lang);
     htmlEl.setAttribute("lang", lang);
+    document.title = t("meta.title");
 
     langBtns.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === lang);
@@ -60,10 +80,10 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
       const val = t(key);
-      if (el.tagName === "OPTION") {
-        el.textContent = val;
-      } else {
+      if (key === "about.p1") {
         el.innerHTML = val;
+      } else {
+        el.textContent = val;
       }
     });
 
@@ -71,7 +91,24 @@
       el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
     });
 
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const label = t(el.dataset.i18nAria);
+      el.setAttribute("aria-label", label);
+      if (el.hasAttribute("title")) {
+        el.setAttribute("title", label);
+      }
+    });
+
+    if (formStatus.textContent) {
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+    }
+
     renderProjects();
+
+    if (!modal.hidden && activeProjectId) {
+      openModal(activeProjectId, false);
+    }
   }
 
   langBtns.forEach((btn) => {
@@ -79,42 +116,80 @@
   });
 
   /* ---------- Projects Grid & Filter ---------- */
+  function createTagElement(tagText) {
+    const span = document.createElement("span");
+    span.className = "tag";
+    span.textContent = tagText;
+    return span;
+  }
+
   function renderProjects() {
     const filtered = window.PROJECTS.filter(
       (p) => currentFilter === "all" || p.category === currentFilter
     );
 
-    projectsGrid.innerHTML = filtered
-      .map((project) => {
-        const copy = project[currentLang];
-        const tagsHtml = project.tags
-          .map((tag) => `<span class="tag">${tag}</span>`)
-          .join("");
-        return `
-          <article class="project-card" tabindex="0" data-id="${project.id}">
-            <div class="project-thumb" style="background: ${project.gradient}">
-              <div class="project-thumb-badge">
-                ${project.icon}
-                <span class="project-thumb-label">${copy.title}</span>
-              </div>
-              <div class="project-thumb-overlay">${t("project.viewDetails")} →</div>
-            </div>
-            <div class="project-body">
-              <div class="project-meta-row">
-                <span class="project-cat">${copy.categoryLabel}</span>
-                <span class="origin-badge">${copy.originBadge}</span>
-              </div>
-              <h3 class="project-title">${copy.title}</h3>
-              <p class="project-desc">${copy.shortDesc}</p>
-              <div class="project-tags">${tagsHtml}</div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
+    projectsGrid.textContent = "";
+    const fragment = document.createDocumentFragment();
 
-    projectsGrid.querySelectorAll(".project-card").forEach((card) => {
-      const open = () => openModal(card.dataset.id);
+    filtered.forEach((project) => {
+      const copy = project[currentLang];
+
+      const card = document.createElement("article");
+      card.className = "project-card";
+      card.tabIndex = 0;
+      card.dataset.id = project.id;
+
+      const thumb = document.createElement("div");
+      thumb.className = "project-thumb";
+      thumb.style.background = project.gradient;
+
+      const badge = document.createElement("div");
+      badge.className = "project-thumb-badge";
+      badge.innerHTML = project.icon;
+
+      const thumbLabel = document.createElement("span");
+      thumbLabel.className = "project-thumb-label";
+      thumbLabel.textContent = copy.title;
+      badge.appendChild(thumbLabel);
+
+      const overlay = document.createElement("div");
+      overlay.className = "project-thumb-overlay";
+      overlay.textContent = `${t("project.viewDetails")} →`;
+
+      thumb.append(badge, overlay);
+
+      const body = document.createElement("div");
+      body.className = "project-body";
+
+      const metaRow = document.createElement("div");
+      metaRow.className = "project-meta-row";
+
+      const catSpan = document.createElement("span");
+      catSpan.className = "project-cat";
+      catSpan.textContent = copy.categoryLabel;
+
+      const originSpan = document.createElement("span");
+      originSpan.className = "origin-badge";
+      originSpan.textContent = copy.originBadge;
+
+      metaRow.append(catSpan, originSpan);
+
+      const titleEl = document.createElement("h3");
+      titleEl.className = "project-title";
+      titleEl.textContent = copy.title;
+
+      const descEl = document.createElement("p");
+      descEl.className = "project-desc";
+      descEl.textContent = copy.shortDesc;
+
+      const tagsEl = document.createElement("div");
+      tagsEl.className = "project-tags";
+      project.tags.forEach((tag) => tagsEl.appendChild(createTagElement(tag)));
+
+      body.append(metaRow, titleEl, descEl, tagsEl);
+      card.append(thumb, body);
+
+      const open = () => openModal(project.id);
       card.addEventListener("click", open);
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -122,7 +197,11 @@
           open();
         }
       });
+
+      fragment.appendChild(card);
     });
+
+    projectsGrid.appendChild(fragment);
   }
 
   filterBtns.forEach((btn) => {
@@ -135,30 +214,60 @@
   });
 
   /* ---------- Project Modal ---------- */
-  function openModal(id) {
+  function openModal(id, moveFocus = true) {
     const project = window.PROJECTS.find((p) => p.id === id);
     if (!project) return;
+
+    if (moveFocus) {
+      lastFocusedElement = document.activeElement;
+    }
+    activeProjectId = id;
     const copy = project[currentLang];
 
     modalVisual.style.background = project.gradient;
-    modalVisual.innerHTML = `<div class="project-thumb-badge">${project.icon}<span class="project-thumb-label">${copy.categoryLabel}</span></div>`;
+    modalVisual.textContent = "";
+    const visualBadge = document.createElement("div");
+    visualBadge.className = "project-thumb-badge";
+    visualBadge.innerHTML = project.icon;
+    const visualLabel = document.createElement("span");
+    visualLabel.className = "project-thumb-label";
+    visualLabel.textContent = copy.categoryLabel;
+    visualBadge.appendChild(visualLabel);
+    modalVisual.appendChild(visualBadge);
+
     modalCategory.textContent = `${copy.categoryLabel} · ${copy.originBadge}`;
     modalTitle.textContent = copy.title;
     modalDesc.textContent = copy.fullDesc;
-    modalHighlights.innerHTML = copy.highlights.map((item) => `<li>${item}</li>`).join("");
-    modalTags.innerHTML = project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
+
+    modalHighlights.textContent = "";
+    copy.highlights.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      modalHighlights.appendChild(li);
+    });
+
+    modalTags.textContent = "";
+    project.tags.forEach((tag) => modalTags.appendChild(createTagElement(tag)));
+
     modalRepoLink.href = project.repo;
 
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    modalClose.focus();
+    if (moveFocus) {
+      modalClose.focus();
+    }
   }
 
   function closeModal() {
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    activeProjectId = null;
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+      lastFocusedElement = null;
+    }
   }
 
   modalClose.addEventListener("click", closeModal);
@@ -166,7 +275,26 @@
     if (e.target === modal) closeModal();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) closeModal();
+    if (modal.hidden) return;
+    if (e.key === "Escape") {
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusable = modalCard.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   /* ---------- Navigation & Scroll ---------- */
@@ -269,6 +397,7 @@
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             access_key: cfg.web3formsKey,
+            botcheck: false,
             name,
             email,
             subject: `[Portfolio] ${subject}`,
@@ -283,7 +412,11 @@
         });
       }
 
-      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || (hasWeb3Forms && !data.success)) {
+        throw new Error(data.message || "Request failed");
+      }
+
       formStatus.classList.add("success");
       formStatus.textContent = t("form.success");
       contactForm.reset();
