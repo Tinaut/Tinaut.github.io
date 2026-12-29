@@ -13,18 +13,18 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <!-- Header / Navigation -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#home" class="brand" aria-label="Inicio">
+      <a href="#home" class="brand" data-i18n-aria="aria.home" aria-label="Inicio">
         <span class="brand-dot"></span>Tinaut<span>.</span>
       </a>
 
-      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+      <nav class="nav-links" id="nav-links" data-i18n-aria="aria.nav" aria-label="Navegación principal">
         <a href="#home" class="nav-link active" data-i18n="nav.home">Inicio</a>
         <a href="#about" class="nav-link" data-i18n="nav.about">Sobre mí</a>
         <a href="#portfolio" class="nav-link" data-i18n="nav.projects">Proyectos</a>
@@ -32,11 +32,11 @@
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Idioma">
+        <div class="lang-switch" role="group" data-i18n-aria="aria.lang" aria-label="Idioma">
           <button type="button" class="lang-btn active" data-lang="es">ES</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">
+        <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="aria.theme" aria-label="Cambiar tema" title="Cambiar tema">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -45,7 +45,7 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-        <button type="button" class="icon-btn mobile-menu-btn" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <button type="button" class="icon-btn mobile-menu-btn" id="menu-toggle" data-i18n-aria="aria.menu" aria-label="Abrir menú" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -93,7 +93,7 @@
         </div>
       </div>
 
-      <a href="#about" class="scroll-down" aria-label="Desplazar hacia abajo">
+      <a href="#about" class="scroll-down" data-i18n-aria="aria.scroll" aria-label="Desplazar hacia abajo">
         <span class="scroll-line"></span>
       </a>
     </section>
@@ -156,7 +156,7 @@
             <span class="section-tag" data-i18n="portfolio.tag">Portfolio</span>
             <h2 class="section-title" data-i18n="portfolio.title">Proyectos seleccionados</h2>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos">
+          <div class="filter-bar" role="tablist" data-i18n-aria="aria.filter" aria-label="Filtrar proyectos">
             <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter.all">Todos</button>
             <button type="button" class="filter-btn" data-filter="mobile" data-i18n="filter.mobile">Móvil</button>
             <button type="button" class="filter-btn" data-filter="ai" data-i18n="filter.ai">IA &amp; Python</button>
@@ -179,7 +179,7 @@
             <span class="section-tag" data-i18n="contact.tag">Contacto</span>
             <h2 class="section-title" data-i18n="contact.title">¿Hablamos de tu próximo proyecto o puesto?</h2>
             <p class="contact-desc" data-i18n="contact.desc">
-              Estoy abierto a oportunidades laborales (junior / prácticas / full-time) y colaboraciones en desarrollo móvil, web o automatización con IA.
+              Estoy abierto a oportunidades laborales y colaboraciones en desarrollo móvil, web o automatización con IA.
             </p>
 
             <div class="contact-cards">
@@ -205,11 +205,11 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="name" data-i18n="form.nameLabel">Nombre</label>
-                <input type="text" id="name" name="name" required autocomplete="name" data-i18n-placeholder="form.namePlaceholder" placeholder="Tu nombre o empresa" />
+                <input type="text" id="name" name="name" required autocomplete="name" data-i18n-placeholder="form.namePlaceholder" placeholder="Tu nombre" />
               </div>
               <div class="form-group">
                 <label for="email" data-i18n="form.emailLabel">Correo electrónico</label>
-                <input type="email" id="email" name="email" required autocomplete="email" data-i18n-placeholder="form.emailPlaceholder" placeholder="empresa@ejemplo.com" />
+                <input type="email" id="email" name="email" required autocomplete="email" data-i18n-placeholder="form.emailPlaceholder" placeholder="tu@correo.com" />
               </div>
             </div>
 
@@ -246,7 +246,7 @@
   <!-- Project Detail Modal -->
   <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+      <button type="button" class="modal-close" id="modal-close" data-i18n-aria="aria.close" aria-label="Cerrar">&times;</button>
       <div class="modal-visual" id="modal-visual"></div>
       <div class="modal-body">
         <span class="modal-category" id="modal-category"></span>
