@@ -1015,7 +1015,7 @@ ul {
   }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (any-hover: none) and (any-pointer: coarse) {
   .mouse-cursor {
     display: none;
   }
