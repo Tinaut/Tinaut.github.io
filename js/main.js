@@ -464,7 +464,7 @@
   /* ---------- Custom Cursor (Waxon-style) ---------- */
   const cursorInner = document.querySelector(".cursor-inner");
   const cursorOuter = document.querySelector(".cursor-outer");
-  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const isFinePointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
 
   if (cursorInner && cursorOuter && isFinePointer) {
     document.body.classList.add("has-custom-cursor");
