@@ -971,7 +971,7 @@ ul {
 }
 
 /* Custom Cursor (Waxon-style) */
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .mouse-cursor {
     position: fixed;
     left: 0;
@@ -1091,9 +1091,5 @@ ul {
   .reveal {
     opacity: 1;
     transform: none;
-  }
-
-  .mouse-cursor {
-    display: none !important;
   }
 }
