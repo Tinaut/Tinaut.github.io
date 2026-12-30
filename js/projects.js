@@ -40,7 +40,7 @@ window.PROJECTS = [
     tags: ["Python", "Gemini API", "Gmail API", "Flask", "Docker"],
     es: {
       originBadge: "Proyecto desarrollado con IA",
-      categoryLabel: "IA & Python",
+      categoryLabel: "IA · Automatización",
       title: "Asistente de correo con IA",
       shortDesc: "Automatización en Python que lee Gmail, clasifica correos con Gemini, filtra spam y redacta borradores de respuesta, con web de pruebas en Docker.",
       fullDesc: "Asistente inteligente para agilizar la gestión diaria del correo electrónico. Se conecta a la API de Gmail, analiza los mensajes con distintos modelos de Gemini, asigna etiquetas automáticamente y genera respuestas listas para revisar.",
@@ -52,7 +52,7 @@ window.PROJECTS = [
     },
     en: {
       originBadge: "Built with AI",
-      categoryLabel: "AI & Python",
+      categoryLabel: "AI · Automation",
       title: "AI Email Assistant",
       shortDesc: "Python automation that reads Gmail, classifies emails using Gemini, filters spam, and drafts replies, including a Dockerized Flask test UI.",
       fullDesc: "Smart assistant designed to speed up daily inbox management. Connects to Gmail API, analyzes messages using Gemini models, applies labels automatically, and prepares draft replies for review.",
