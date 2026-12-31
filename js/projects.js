@@ -173,27 +173,27 @@ window.PROJECTS = [
     repo: "",
     tags: ["PWA", "HTML5", "CSS3", "JavaScript", "Mobile-First"],
     es: {
-      originBadge: "Proyecto para cliente real",
+      originBadge: "Proyecto de asignatura",
       categoryLabel: "Web · PWA",
       title: "PWA de Citas para Centro de Estética",
-      shortDesc: "Aplicación Web Progresiva (PWA) desarrollada para un cliente real para la gestión y reserva de citas de estética desde móvil y escritorio.",
-      fullDesc: "Aplicación Web Progresiva (PWA) creada a medida para un centro de estética real, optimizada para que sus clientes consulten tratamientos y reserven cita de forma rápida desde cualquier dispositivo.",
+      shortDesc: "Aplicación Web Progresiva (PWA) desarrollada como proyecto de asignatura para gestionar y reservar citas del centro de estética.",
+      fullDesc: "Aplicación Web Progresiva (PWA) creada para el centro de estética dentro de una asignatura, pensada para consultar tratamientos y reservar citas desde móvil y escritorio.",
       highlights: [
         "Diseño mobile-first instalable como aplicación web progresiva (PWA).",
         "Flujo claro de selección de tratamiento, fecha y reserva de cita.",
-        "Proyecto entregado para un negocio real fuera del entorno académico."
+        "Desarrollada para uso del centro como proyecto de una asignatura."
       ]
     },
     en: {
-      originBadge: "Real Client Project",
+      originBadge: "Course Project",
       categoryLabel: "Web · PWA",
       title: "Beauty Salon Booking PWA",
-      shortDesc: "Progressive Web App (PWA) built for a real client to manage and book beauty salon appointments on mobile and desktop.",
-      fullDesc: "Custom Progressive Web App (PWA) developed for a real beauty salon, optimized so clients can browse treatments and book appointments smoothly from any device.",
+      shortDesc: "Progressive Web App (PWA) built as a course project to manage and book appointments for the center's beauty salon.",
+      fullDesc: "Progressive Web App (PWA) created for the beauty salon as part of a course assignment, designed for browsing treatments and booking appointments on mobile and desktop.",
       highlights: [
         "Installable mobile-first Progressive Web App (PWA) architecture.",
         "Streamlined service selection and appointment booking flow.",
-        "Delivered for a real business outside academic coursework."
+        "Built for the center as part of an academic course project."
       ]
     }
   }
