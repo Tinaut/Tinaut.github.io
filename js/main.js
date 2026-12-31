@@ -22,6 +22,7 @@
   let copyTimer = null;
 
   const htmlEl = document.documentElement;
+  const scrollProgressEl = document.getElementById("scroll-progress");
   const headerEl = document.getElementById("site-header");
   const navLinksEl = document.getElementById("nav-links");
   const menuToggleBtn = document.getElementById("menu-toggle");
@@ -173,12 +174,16 @@
 
       const badge = document.createElement("div");
       badge.className = "project-thumb-badge";
-      badge.appendChild(createSvgNode(project.icon));
+
+      const mockup = document.createElement("div");
+      mockup.className = `mockup-frame mockup-${project.mockup || "window"}`;
+      mockup.appendChild(createSvgNode(project.icon));
 
       const thumbLabel = document.createElement("span");
       thumbLabel.className = "project-thumb-label";
       thumbLabel.textContent = copy.title;
-      badge.appendChild(thumbLabel);
+      mockup.appendChild(thumbLabel);
+      badge.appendChild(mockup);
 
       const overlay = document.createElement("div");
       overlay.className = "project-thumb-overlay";
@@ -277,7 +282,13 @@
     modalTags.textContent = "";
     project.tags.forEach((tag) => modalTags.appendChild(createTagElement(tag)));
 
-    modalRepoLink.href = project.repo;
+    if (project.repo) {
+      modalRepoLink.href = project.repo;
+      modalRepoLink.hidden = false;
+    } else {
+      modalRepoLink.removeAttribute("href");
+      modalRepoLink.hidden = true;
+    }
 
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
@@ -341,6 +352,12 @@
   const sections = document.querySelectorAll("main section[id]");
   window.addEventListener("scroll", () => {
     headerEl.classList.toggle("scrolled", window.scrollY > 30);
+
+    if (scrollProgressEl) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      scrollProgressEl.style.width = `${pct}%`;
+    }
 
     let currentSection = "home";
     sections.forEach((sec) => {
