@@ -618,6 +618,7 @@ ul {
 .project-thumb-overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: rgba(12, 14, 18, 0.72);
   display: flex;
   align-items: center;
@@ -644,24 +645,24 @@ ul {
 }
 
 .mockup-frame {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 12px 16px;
+  padding: 12px 14px;
   text-align: center;
 }
 
 .mockup-phone {
-  width: 112px;
-  height: 150px;
+  width: 148px;
+  height: 138px;
   border-radius: 18px;
   border-width: 2px;
   position: relative;
+  padding-top: 18px;
 }
 
 .mockup-phone::before {
@@ -723,6 +724,10 @@ ul {
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project-body {
