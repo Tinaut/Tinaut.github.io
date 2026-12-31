@@ -28,8 +28,6 @@ Portfolio personal publicado en **https://tinaut.github.io/**, construido única
 - [`js/i18n.js`](js/i18n.js): diccionario de traducciones `ES / EN`.
 - [`js/projects.js`](js/projects.js): catálogo de proyectos y traducciones.
 - [`js/main.js`](js/main.js): lógica de UI, renderizado seguro sin `innerHTML`, modal, formulario y cursor.
-- [`docs/AUDITORIA.md`](docs/AUDITORIA.md): informe de auditoría técnica y estado de verificación.
-- [`docs/ROADMAP.md`](docs/ROADMAP.md): mejoras de diseño y funcionalidades planificadas a futuro.
 - [`LICENSE`](LICENSE): licencia MIT.
 
 ## Configuración
@@ -40,7 +38,6 @@ Si en algún momento necesitas cambiar la clave del formulario de contacto o el 
 window.PORTFOLIO_CONFIG = {
   provider: "web3forms",
   web3formsKey: "TU_ACCESS_KEY",
-  formspreeEndpoint: "",
   fallbackEmail: "jorgetinaut@gmail.com"
 };
 ```
