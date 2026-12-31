@@ -2,6 +2,7 @@ window.PROJECTS = [
   {
     id: "dam-marketplace",
     category: "mobile",
+    mockup: "phone",
     gradient: "linear-gradient(135deg, #1d4ed8 0%, #312e81 100%)",
     icon: `<svg class="project-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01M8 6h8M8 10h8"/></svg>`,
     repo: "https://github.com/Tinaut/Proyecto-Final-de-curso-Dam",
@@ -34,6 +35,7 @@ window.PROJECTS = [
   {
     id: "gmail-ai-assistant",
     category: "ai",
+    mockup: "terminal",
     gradient: "linear-gradient(135deg, #0f766e 0%, #115e59 100%)",
     icon: `<svg class="project-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
     repo: "https://github.com/Tinaut/Proyecto-digitalizacion-IA-asistente-de-correo",
@@ -66,6 +68,7 @@ window.PROJECTS = [
   {
     id: "battery-monitor",
     category: "desktop",
+    mockup: "window",
     gradient: "linear-gradient(135deg, #334155 0%, #0f172a 100%)",
     icon: `<svg class="project-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg>`,
     repo: "https://github.com/Tinaut/Aplicacion-Bateria-Perifericos",
@@ -98,6 +101,7 @@ window.PROJECTS = [
   {
     id: "unfollowed-ig",
     category: "mobile",
+    mockup: "phone",
     gradient: "linear-gradient(135deg, #be185d 0%, #7c2d12 100%)",
     icon: `<svg class="project-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/></svg>`,
     repo: "https://github.com/Tinaut/Unfollowed-instagram",
@@ -130,6 +134,7 @@ window.PROJECTS = [
   {
     id: "videoclub-php",
     category: "web",
+    mockup: "terminal",
     gradient: "linear-gradient(135deg, #4338ca 0%, #1e1b4b 100%)",
     icon: `<svg class="project-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg>`,
     repo: "https://github.com/Tinaut/Proyecto_Videoclub_PHP",
@@ -160,34 +165,35 @@ window.PROJECTS = [
     }
   },
   {
-    id: "portfolio-web",
+    id: "estetica-pwa",
     category: "web",
-    gradient: "linear-gradient(135deg, #18181b 0%, #3f3f46 100%)",
-    icon: `<svg class="project-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>`,
-    repo: "https://github.com/Tinaut/Tinaut.github.io",
-    tags: ["HTML5", "CSS3", "JavaScript", "i18n", "GitHub Pages"],
+    mockup: "phone",
+    gradient: "linear-gradient(135deg, #27272a 0%, #52525b 100%)",
+    icon: `<svg class="project-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`,
+    repo: "",
+    tags: ["PWA", "HTML5", "CSS3", "JavaScript", "Mobile-First"],
     es: {
-      originBadge: "Proyecto desarrollado con IA",
-      categoryLabel: "Web · Frontend",
-      title: "Portfolio Web Personal",
-      shortDesc: "Web estática en HTML, CSS y JavaScript puro optimizada para GitHub Pages, con cambio de idioma ES/EN, modo oscuro y formulario sin servidor.",
-      fullDesc: "Portfolio personal diseñado sin frameworks ni dependencias pesadas para lograr carga instantánea en GitHub Pages.",
+      originBadge: "Proyecto para cliente real",
+      categoryLabel: "Web · PWA",
+      title: "PWA de Citas para Centro de Estética",
+      shortDesc: "Aplicación Web Progresiva (PWA) desarrollada para un cliente real para la gestión y reserva de citas de estética desde móvil y escritorio.",
+      fullDesc: "Aplicación Web Progresiva (PWA) creada a medida para un centro de estética real, optimizada para que sus clientes consulten tratamientos y reserven cita de forma rápida desde cualquier dispositivo.",
       highlights: [
-        "Sistema propio de internacionalización (ES/EN) y tema claro/oscuro persistente.",
-        "Cursor interactivo personalizado y animaciones ligeras con IntersectionObserver.",
-        "Formulario de contacto compatible con Web3Forms/Formspree y respaldo mailto."
+        "Diseño mobile-first instalable como aplicación web progresiva (PWA).",
+        "Flujo claro de selección de tratamiento, fecha y reserva de cita.",
+        "Proyecto entregado para un negocio real fuera del entorno académico."
       ]
     },
     en: {
-      originBadge: "Built with AI",
-      categoryLabel: "Web · Frontend",
-      title: "Personal Web Portfolio",
-      shortDesc: "Static website built with pure HTML, CSS, and JavaScript for GitHub Pages, featuring ES/EN toggle, dark mode, and serverless contact form.",
-      fullDesc: "Personal portfolio engineered without heavy frameworks for instant loading on GitHub Pages.",
+      originBadge: "Real Client Project",
+      categoryLabel: "Web · PWA",
+      title: "Beauty Salon Booking PWA",
+      shortDesc: "Progressive Web App (PWA) built for a real client to manage and book beauty salon appointments on mobile and desktop.",
+      fullDesc: "Custom Progressive Web App (PWA) developed for a real beauty salon, optimized so clients can browse treatments and book appointments smoothly from any device.",
       highlights: [
-        "Custom ES/EN internationalization and persistent light/dark theme.",
-        "Custom interactive cursor and lightweight IntersectionObserver animations.",
-        "Serverless contact form wired for Web3Forms/Formspree with mailto fallback."
+        "Installable mobile-first Progressive Web App (PWA) architecture.",
+        "Streamlined service selection and appointment booking flow.",
+        "Delivered for a real business outside academic coursework."
       ]
     }
   }
