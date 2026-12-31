@@ -16,9 +16,9 @@ Portfolio personal publicado en **https://tinaut.github.io/**, construido única
   3. Monitor de Batería de Periféricos (*Proyecto desarrollado con IA*)
   4. Unfollowed Instagram (*Proyecto desarrollado con IA*)
   5. Sistema de Videoclub en PHP 8 (*Proyecto personal de clase*)
-  6. PWA de Citas para Centro de Estética (*Proyecto para cliente real*)
+  6. PWA de Citas para Centro de Estética (*Proyecto de asignatura*)
 - **Formulario de contacto** conectado a **Web3Forms** (validando `data.success` en JSON) con respaldo `mailto:` automático y botón rápido para copiar el correo.
-- **CI automático** en `.github/workflows/ci.yml` (`node --check` + comprobación de paridad `ES / EN`).
+- **CI automático** en `.github/workflows/ci.yml` (`node --check` + paridad `ES / EN` en `js/i18n.js` y `js/projects.js`).
 
 ## Estructura y documentos del proyecto
 
